@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.web.WebView?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.mediscope.ui.MainController"
+            styleClass="root-pane">
+
+    <!-- TOP: alert strip + sirs banner + toolbar -->
+    <top>
+        <VBox>
+            <HBox fx:id="alertStrip" visible="false" managed="false"
+                  alignment="CENTER" minHeight="36" styleClass="alert-strip">
+                <Label fx:id="alertLabel" styleClass="alert-label"/>
+            </HBox>
+
+            <HBox fx:id="sirsBanner" visible="false" managed="false"
+                  alignment="CENTER" minHeight="32" styleClass="sirs-banner">
+                <Label text="⚠  Possible SIRS Pattern — Fever + Tachycardia + Tachypnea detected"
+                       styleClass="sirs-label"/>
+            </HBox>
+
+            <ToolBar styleClass="main-toolbar">
+                <Label text="MediScope" styleClass="app-title"/>
+                <Separator/>
+                <Label text="Time Range:" styleClass="toolbar-label"/>
+                <ChoiceBox fx:id="timeRangeBox" styleClass="time-choice"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button fx:id="simulateBtn" text="Simulate Reading"
+                        onAction="#onSimulateReading" styleClass="action-btn"/>
+                <ToggleButton fx:id="liveToggle" text="Live Mode"
+                              onAction="#onLiveToggle" styleClass="live-btn"/>
+            </ToolBar>
+        </VBox>
+    </top>
+
+    <!-- LEFT: patient sidebar -->
+    <left>
+        <VBox styleClass="sidebar" minWidth="220" maxWidth="240">
+            <Label text="Patients" styleClass="section-header" VBox.vgrow="NEVER">
+                <padding><Insets top="10" right="10" bottom="4" left="10"/></padding>
+            </Label>
+            <ListView fx:id="patientList" VBox.vgrow="ALWAYS" styleClass="patient-list"/>
+        </VBox>
+    </left>
+
+    <!-- CENTER: header + chips + charts + flags table, all in a BorderPane
+         so the WebView gets only the space not taken by the other rows. -->
+    <center>
+        <BorderPane styleClass="center-pane">
+
+            <!-- Header row (patient name + chips) -->
+            <top>
+                <VBox styleClass="header-area" spacing="6">
+                    <padding><Insets top="10" right="12" bottom="6" left="12"/></padding>
+                    <Label fx:id="patientHeader" styleClass="patient-header"
+                           text="← Select a patient"/>
+                    <HBox fx:id="chipRow" spacing="8" styleClass="chip-row"
+                          alignment="CENTER_LEFT"/>
+                </VBox>
+            </top>
+
+            <!-- Chart area: WebView fills whatever height is left -->
+            <center>
+                <WebView fx:id="chartView"/>
+            </center>
+
+            <!-- Flags table pinned to bottom -->
+            <bottom>
+                <VBox styleClass="flags-area" spacing="4">
+                    <padding><Insets top="4" right="12" bottom="8" left="12"/></padding>
+                    <Label text="Active Conditions" styleClass="section-header"/>
+                    <TableView fx:id="flagsTable" prefHeight="120" maxHeight="120">
+                        <columns>
+                            <TableColumn fx:id="colSeverity"    text="Severity"    prefWidth="85"/>
+                            <TableColumn fx:id="colCondition"   text="Condition"   prefWidth="190"/>
+                            <TableColumn fx:id="colValue"       text="Value"       prefWidth="65"/>
+                            <TableColumn fx:id="colThreshold"   text="Threshold"   prefWidth="185"/>
+                            <TableColumn fx:id="colExplanation" text="Explanation" prefWidth="290"/>
+                            <TableColumn fx:id="colTime"        text="Time"        prefWidth="120"/>
+                        </columns>
+                        <placeholder>
+                            <Label text="No active flags — all vitals within normal range."
+                                   styleClass="no-flags-label"/>
+                        </placeholder>
+                    </TableView>
+                </VBox>
+            </bottom>
+
+        </BorderPane>
+    </center>
+
+</BorderPane>

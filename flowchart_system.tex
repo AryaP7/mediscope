@@ -1,0 +1,76 @@
+\documentclass[tikz,border=10pt]{standalone}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows, positioning, calc}
+
+\begin{document}
+
+\begin{tikzpicture}[
+    node distance=1.5cm,
+    box/.style={rectangle, draw=blue!50, fill=blue!20, thick, minimum width=3cm, minimum height=1cm, align=center},
+    process/.style={rectangle, draw=orange!50, fill=orange!20, thick, minimum width=2.5cm, minimum height=0.8cm, align=center},
+    data/.style={cylinder, draw=green!50, fill=green!20, thick, minimum width=2cm, minimum height=0.8cm, align=center, shape border rotate=90},
+    decision/.style={diamond, draw=red!50, fill=red!20, thick, minimum width=2cm, minimum height=1cm, align=center},
+    arrow/.style={thick,->,>=stealth}
+]
+
+% Title
+\node[font=\Large\bfseries] at (0,6) {MediScope System Process Flowchart};
+
+% Start
+\node (start) [box] {Application Start\\(MediScopeApp.java)};
+
+% UI Initialization
+\node (ui) [process, below of=start] {Load FXML\\Initialize JavaFX};
+
+% Data Generation
+\node (data) [data, below of=ui, xshift=-3cm] {Synthetic Patient\\Data Generation\\(LiveSimulator)};
+
+% Patient Selection
+\node (select) [decision, below of=ui, xshift=3cm] {Select\\Patient?};
+
+% Main Loop
+\node (loop) [process, below of=select] {Real-time\\Monitoring Loop};
+
+% Vital Reading
+\node (vital) [data, below of=loop, xshift=-3cm] {Vital Reading\\(Temperature, HR, BP,\\SpO2, RR)};
+
+% Rule Engine
+\node (rules) [process, below of=loop, xshift=0cm] {Rule Engine\\Processing\\(RuleEngine.java)};
+
+% Condition Flags
+\node (flags) [data, below of=loop, xshift=3cm] {Condition\\Flags};
+
+% UI Update
+\node (update) [process, below of=rules] {Update UI\\Alerts \& Charts};
+
+% Visualization
+\node (viz) [process, below of=update] {Chart.js\\Visualization\\(ChartBridge)};
+
+% Display
+\node (display) [box, below of=viz] {User Interface\\Display};
+
+% Arrows
+\draw [arrow] (start) -- (ui);
+\draw [arrow] (ui) -- (select);
+\draw [arrow] (ui) -- (data);
+\draw [arrow] (data) |- (loop);
+\draw [arrow] (select) -- node[right] {Yes} (loop);
+\draw [arrow] (select.east) -- ++(1,0) |- node[right] {No} (select.south);
+\draw [arrow] (loop) -- (vital);
+\draw [arrow] (vital) |- (rules);
+\draw [arrow] (rules) -- (flags);
+\draw [arrow] (flags) |- (update);
+\draw [arrow] (update) -- (viz);
+\draw [arrow] (viz) -- (display);
+
+% Feedback loop
+\draw [arrow, dashed] (display.west) -- ++(-2,0) |- (vital.west);
+
+% Side annotations
+\node[draw=gray!50, fill=gray!10, align=left] at (-6,0) {\textbf{Data Sources:}\\- 5 Synthetic Patients\\- 72h Historical Data\\- 15-min Intervals};
+
+\node[draw=gray!50, fill=gray!10, align=left] at (6,0) {\textbf{Output:}\\- Real-time Charts\\- Severity Alerts\\- Trend Analysis};
+
+\end{tikzpicture}
+
+\end{document}

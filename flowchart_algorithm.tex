@@ -1,0 +1,131 @@
+\documentclass[tikz,border=10pt]{standalone}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows, positioning, calc}
+
+\begin{document}
+
+\begin{tikzpicture}[
+    node distance=1.2cm,
+    box/.style={rectangle, draw=blue!50, fill=blue!20, thick, minimum width=2.5cm, minimum height=0.8cm, align=center},
+    process/.style={rectangle, draw=orange!50, fill=orange!20, thick, minimum width=2.2cm, minimum height=0.7cm, align=center},
+    decision/.style={diamond, draw=red!50, fill=red!20, thick, minimum width=1.8cm, minimum height=0.8cm, align=center},
+    rule/.style={rectangle, draw=purple!50, fill=purple!20, thick, minimum width=2cm, minimum height=0.6cm, align=center, font=\small},
+    arrow/.style={thick,->,>=stealth},
+    result/.style={rectangle, draw=green!50, fill=green!20, thick, minimum width=2cm, minimum height=0.6cm, align=center}
+]
+
+% Title
+\node[font=\Large\bfseries] at (0,7) {RuleEngine Algorithm Implementation Flowchart};
+
+% Input
+\node (input) [box] {Vital Reading\\Input};
+
+% Initialize
+\node (init) [process, below of=input] {Initialize\\Flags List};
+
+% Temperature Evaluation
+\node (temp) [rule, below of=init, xshift=-3cm] {Temperature\\Rules};
+
+% Heart Rate Evaluation
+\node (hr) [rule, below of=init, xshift=0cm] {Heart Rate\\Rules};
+
+% Blood Pressure Evaluation
+\node (bp) [rule, below of=init, xshift=3cm] {Blood Pressure\\Rules};
+
+% SpO2 Evaluation
+\node (spo2) [rule, below of=hr, xshift=-1.5cm] {SpO2\\Rules};
+
+% Respiratory Rate Evaluation
+\node (rr) [rule, below of=hr, xshift=1.5cm] {Respiratory\\Rate Rules};
+
+% Collect Flags
+\node (collect) [process, below of=hr, yshift=-1cm] {Collect All\\Condition Flags};
+
+% Trend Analysis
+\node (trend) [decision, below of=collect] {Historical\\Data Available?};
+
+% Trend Processing
+\node (trendproc) [process, below of=trend, xshift=-2cm] {Trend Analysis\\(30-min window)};
+
+% Skip Trend
+\node (skip) [process, below of=trend, xshift=2cm] {Skip Trend\\Analysis};
+
+% Composite Analysis
+\node (composite) [process, below of=trendproc, yshift=-0.5cm] {Composite\\Heuristics\\(SIRS Pattern)};
+
+% Merge Results
+\node (merge) [process, below of=composite] {Merge All\\Results};
+
+% Output
+\node (output) [result, below of=merge] {Return\\Condition Flags};
+
+% Arrows - Main flow
+\draw [arrow] (input) -- (init);
+\draw [arrow] (init) -- (temp);
+\draw [arrow] (init) -- (hr);
+\draw [arrow] (init) -- (bp);
+\draw [arrow] (hr) -- (spo2);
+\draw [arrow] (hr) -- (rr);
+
+\draw [arrow] (temp) |- (collect);
+\draw [arrow] (hr) -- (collect);
+\draw [arrow] (bp) |- (collect);
+\draw [arrow] (spo2) |- (collect);
+\draw [arrow] (rr) |- (collect);
+
+\draw [arrow] (collect) -- (trend);
+\draw [arrow] (trend) -- node[left] {Yes} (trendproc);
+\draw [arrow] (trend) -- node[right] {No} (skip);
+
+\draw [arrow] (trendproc) |- (composite);
+\draw [arrow] (skip) |- (composite);
+\draw [arrow] (composite) -- (merge);
+\draw [arrow] (merge) -- (output);
+
+% Detailed Rule Examples - Temperature Branch
+\node[draw=gray!30, fill=gray!5, align=left, font=\tiny] at (-5.5,2) {
+\textbf{Temperature Rules:}\\
+- Hypothermia < 35°C\\
+- Low-grade Fever 37.3-38°C\\
+- Fever 38.1-39°C\\
+- High Fever 39.1-41°C\\
+- Hyperpyrexia > 41°C
+};
+
+% Detailed Rule Examples - Heart Rate Branch
+\node[draw=gray!30, fill=gray!5, align=left, font=\tiny] at (5.5,2) {
+\textbf{Heart Rate Rules:}\\
+- Bradycardia < 60 bpm\\
+- Normal 60-100 bpm\\
+- Tachycardia > 100 bpm\\
+- Critical > 150 bpm
+};
+
+% Trend Analysis Details
+\node[draw=gray!30, fill=gray!5, align=left, font=\tiny] at (-5,-2) {
+\textbf{Trend Analysis:}\\
+- HR rise > 30 bpm/5min\\
+- SpO2 drop > 5%/10min\\
+- Temp rise > 1°C/30min\\
+- SBP drop > 40mmHg/10min
+};
+
+% Composite Pattern Details
+\node[draw=gray!30, fill=gray!5, align=left, font=\tiny] at (5,-2) {
+\textbf{SIRS Pattern:}\\
+Fever + Tachycardia\\
++ Tachypnea\\
+= Critical Alert
+};
+
+% Severity Legend
+\node[draw=black, fill=white, align=left] at (0,-5.5) {
+\textbf{Severity Levels:}\\
+\textcolor{blue}{Watch} - Minor deviation\\
+\textcolor{orange}{Warning} - Significant concern\\
+\textcolor{red}{Critical} - Immediate attention
+};
+
+\end{tikzpicture}
+
+\end{document}

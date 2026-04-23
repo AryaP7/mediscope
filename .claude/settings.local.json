@@ -1,0 +1,25 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:cdn.jsdelivr.net)",
+      "Bash(curl -sL \"https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js\" -o \"C:/Users/Arlo/Pictures/java project/src/main/resources/web/chart.min.js\")",
+      "Bash(mvn test *)",
+      "PowerShell($mvn = Get-Command mvn -ErrorAction SilentlyContinue; if \\($mvn\\) { $mvn.Source } else { \"mvn not found\" }; $java = Get-Command java -ErrorAction SilentlyContinue; if \\($java\\) { $java.Source } else { \"java not found\" }; Get-ChildItem \"C:\\\\Program Files\\\\Java\" -ErrorAction SilentlyContinue | Select-Object Name; Get-ChildItem \"C:\\\\Program Files\\\\Eclipse Adoptium\" -ErrorAction SilentlyContinue | Select-Object Name; Get-ChildItem \"C:\\\\\" -ErrorAction SilentlyContinue | Select-Object Name)",
+      "PowerShell($prog = Get-ChildItem \"C:\\\\Program Files\\\\\" -ErrorAction SilentlyContinue; $prog | ForEach-Object { $_.Name })",
+      "PowerShell($javaExes = @\\(\"C:\\\\bnp\\\\jdk\\\\bin\\\\java.exe\", \"C:\\\\AMD\\\\java\\\\bin\\\\java.exe\"\\); foreach \\($p in $javaExes\\) { if \\(Test-Path $p\\) { Write-Output \"Found: $p\" } }; Get-ChildItem \"C:\\\\bnp\" -ErrorAction SilentlyContinue | Select-Object Name; Get-ItemProperty \"HKLM:\\\\SOFTWARE\\\\JavaSoft\\\\Java Development Kit\" -ErrorAction SilentlyContinue)",
+      "PowerShell(winget --version 2>&1)",
+      "PowerShell(choco --version 2>&1)",
+      "PowerShell(scoop --version 2>&1)",
+      "PowerShell(winget install --id Microsoft.OpenJDK.21 --accept-source-agreements --accept-package-agreements 2>&1)",
+      "PowerShell(winget install --id Apache.Maven --accept-source-agreements --accept-package-agreements 2>&1)",
+      "PowerShell(winget search maven 2>&1)",
+      "PowerShell(head -20)",
+      "PowerShell($mvnUrl = \"https://downloads.apache.org/maven/maven-3/3.9.9/binaries/apache-maven-3.9.9-bin.zip\"; $dest = \"$env:USERPROFILE\\\\Downloads\\\\maven.zip\"; Invoke-WebRequest -Uri $mvnUrl -OutFile $dest -UseBasicParsing; Write-Output \"Downloaded: $\\(\\($dest | Get-Item\\).Length\\) bytes\")",
+      "PowerShell($mvnUrl = \"https://downloads.apache.org/maven/maven-3/3.9.6/binaries/apache-maven-3.9.6-bin.zip\"; $dest = \"$env:USERPROFILE\\\\Downloads\\\\maven.zip\"; Invoke-WebRequest -Uri $mvnUrl -OutFile $dest -UseBasicParsing; Write-Output \"Done: $\\(\\($dest | Get-Item\\).Length\\) bytes\")",
+      "PowerShell($dest = \"$env:USERPROFILE\\\\Downloads\\\\maven.zip\"; Invoke-WebRequest -Uri \"https://archive.apache.org/dist/maven/maven-3/3.9.6/binaries/apache-maven-3.9.6-bin.zip\" -OutFile $dest -UseBasicParsing; Write-Output \"Done: $\\(\\($dest | Get-Item\\).Length\\) bytes\")",
+      "PowerShell($env:JAVA_HOME = \"C:\\\\Program Files\\\\Microsoft\\\\jdk-21.0.10.7-hotspot\"; $env:PATH = \"$env:JAVA_HOME\\\\bin;$env:PATH;$env:USERPROFILE\\\\maven\\\\apache-maven-3.9.6\\\\bin\"; Set-Location \"C:\\\\Users\\\\Arlo\\\\Pictures\\\\java project\"; & \"$env:USERPROFILE\\\\maven\\\\apache-maven-3.9.6\\\\bin\\\\mvn.cmd\" test 2>&1)",
+      "PowerShell($env:JAVA_HOME = \"C:\\\\Program Files\\\\Microsoft\\\\jdk-21.0.10.7-hotspot\"; $env:PATH = \"$env:JAVA_HOME\\\\bin;$env:PATH;$env:USERPROFILE\\\\maven\\\\apache-maven-3.9.6\\\\bin\"; Set-Location \"C:\\\\Users\\\\Arlo\\\\Pictures\\\\java project\"; $out = & \"$env:USERPROFILE\\\\maven\\\\apache-maven-3.9.6\\\\bin\\\\mvn.cmd\" test --no-transfer-progress 2>&1; $out | Where-Object { $_ -match \"Tests run|BUILD|FAIL|ERROR\" })",
+      "PowerShell($env:JAVA_HOME = \"C:\\\\Program Files\\\\Microsoft\\\\jdk-21.0.10.7-hotspot\"; $env:PATH = \"$env:JAVA_HOME\\\\bin;$env:PATH;$env:USERPROFILE\\\\maven\\\\apache-maven-3.9.6\\\\bin\"; Set-Location \"C:\\\\Users\\\\Arlo\\\\Pictures\\\\java project\"; Start-Process -FilePath \"$env:USERPROFILE\\\\maven\\\\apache-maven-3.9.6\\\\bin\\\\mvn.cmd\" -ArgumentList \"javafx:run\" -NoNewWindow -PassThru; Write-Output \"App launched \\(PID follows\\)\")"
+    ]
+  }
+}
